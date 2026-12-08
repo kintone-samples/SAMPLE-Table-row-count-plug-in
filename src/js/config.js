@@ -33,7 +33,7 @@ https://github.com/kintone/SAMPLE-Table-row-count-plug-in/blob/master/LICENSE
         for (const item of layoutItems) {
           switch (item.type) {
             case 'SUBTABLE':
-              addOption(tableDropDown, item.code, item.label);
+              addOption(tableDropDown, item.code, fields[item.code].label);
               break;
             case 'ROW':
               for (const layoutField of item.fields) {
@@ -68,14 +68,14 @@ https://github.com/kintone/SAMPLE-Table-row-count-plug-in/blob/master/LICENSE
     }
   }
 
-  function init() {
+  async function init() {
     const form = document.querySelector('.js-submit-settings');
     const cancelButton = document.querySelector('.js-cancel-button');
     const table = document.getElementById('select-table-field');
     const number = document.getElementById('select-number-field');
 
     // Set dropdown list
-await setDropDown();
+    await setDropDown();
 
     // Set input values when 'Save' button is clicked
     form.addEventListener('submit', function(e) {
@@ -98,9 +98,6 @@ await setDropDown();
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  init();
+
 })(kintone.$PLUGIN_ID);
