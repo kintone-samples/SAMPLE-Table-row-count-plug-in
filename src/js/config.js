@@ -75,7 +75,7 @@ https://github.com/kintone/SAMPLE-Table-row-count-plug-in/blob/master/LICENSE
     const number = document.getElementById('select-number-field');
 
     // Set dropdown list
-    setDropDown();
+await setDropDown();
 
     // Set input values when 'Save' button is clicked
     form.addEventListener('submit', function(e) {
