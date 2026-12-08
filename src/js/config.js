@@ -33,7 +33,7 @@ https://github.com/kintone/SAMPLE-Table-row-count-plug-in/blob/master/LICENSE
         for (const item of layoutItems) {
           switch (item.type) {
             case 'SUBTABLE':
-              addOption(tableDropDown, item.code, item.code);
+              addOption(tableDropDown, item.code, item.label);
               break;
             case 'ROW':
               for (const layoutField of item.fields) {
